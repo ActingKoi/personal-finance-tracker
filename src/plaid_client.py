@@ -12,13 +12,25 @@ Includes functions to:
 # - import plaid (or requests if using direct API calls)
 # - import dotenv to load .env variables
 
-# Example:
-# from plaid import Client
-# import os
-# from dotenv import load_dotenv
+
+from plaid import Client
+import os
+from dotenv import load_dotenv
 
 # 2. Load environment variables
 # - Use dotenv to load PLAID_CLIENT_ID, PLAID_SECRET, PLAID_ENV
+
+# Load variables from a .env file into environment
+load_dotenv()
+
+# Grab the variables from environment
+PLAID_CLIENT_ID = os.getenv("PLAID_CLIENT_ID")
+PLAID_SECRET = os.getenv("PLAID_SECRET")
+PLAID_ENV = os.getenv("PLAID_ENV")
+
+# (Optional) print to check they’re loaded
+print("Client ID:", PLAID_CLIENT_ID)
+print("Environment:", PLAID_ENV)
 
 # 3. Initialize Plaid client
 # - Use sandbox environment for testing
