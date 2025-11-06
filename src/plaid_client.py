@@ -20,9 +20,9 @@ from plaid.configuration import Configuration
 from plaid.api_client import ApiClient
 from plaid.exceptions import ApiException
 
-# -----------------------
+
 # Load environment variables
-# -----------------------
+
 load_dotenv()
 PLAID_CLIENT_ID = os.getenv("PLAID_CLIENT_ID")
 PLAID_SECRET = os.getenv("PLAID_SECRET")
@@ -48,9 +48,9 @@ configuration = Configuration(
 api_client = ApiClient(configuration)
 client = plaid_api.PlaidApi(api_client)
 
-# -----------------------
+
 # Create sandbox item
-# -----------------------
+
 def create_sandbox_item():
     """
     Create a sandbox item and exchange for access token.
@@ -69,7 +69,7 @@ def create_sandbox_item():
         exchange_request = ItemPublicTokenExchangeRequest(public_token=public_token)
         exchange_response = client.item_public_token_exchange(exchange_request)
         access_token = exchange_response.access_token
-        print("✅ Sandbox access token created:", access_token)
+        print(" Sandbox access token created:", access_token)
         return access_token
 
     except ApiException as e:
@@ -79,9 +79,9 @@ def create_sandbox_item():
         print(f"Unexpected error: {e}")
         return None
 
-# -----------------------
+
 # Fetch transactions with retry
-# -----------------------
+
 def fetch_transactions(access_token, start_date=None, end_date=None, max_retries=5, wait_seconds=2):
     """
     Fetch transactions from Plaid sandbox.
@@ -134,12 +134,10 @@ def fetch_transactions(access_token, start_date=None, end_date=None, max_retries
             print(f"Unexpected error: {e}")
             return []
 
-    print("⚠️ Max retries reached. Could not fetch transactions.")
+    print(" Max retries reached. Could not fetch transactions.")
     return []
 
-# -----------------------
-# Test code
-# -----------------------
+# Check if it works
 if __name__ == "__main__":
     token = create_sandbox_item()
     if not token:

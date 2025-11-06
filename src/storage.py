@@ -77,11 +77,11 @@ def save_transactions_to_file(file_path: str = "transactions.json"):
         })
     with open(file_path, "w") as f:
         json.dump(serializable_txns, f, indent=2)
-    print(f"✅ Saved {len(transactions)} transactions to {file_path}")
+    print(f" Saved {len(transactions)} transactions to {file_path}")
 
-# -----------------------
+
 # Load transactions from a JSON file (clears current storage)
-# -----------------------
+
 def load_transactions_from_file(file_path: str = "transactions.json"):
     """
     Load transactions from a JSON file into in-memory storage.
@@ -92,8 +92,8 @@ def load_transactions_from_file(file_path: str = "transactions.json"):
         with open(file_path, "r") as f:
             loaded = json.load(f)
             add_transactions(loaded)
-        print(f"✅ Loaded {len(loaded)} transactions from {file_path}")
+        print(f" Loaded {len(loaded)} transactions from {file_path}")
     except FileNotFoundError:
-        print(f"⚠️ {file_path} not found. Starting with empty storage.")
+        print(f" {file_path} not found. Starting with empty storage.")
     except json.JSONDecodeError:
-        print(f"⚠️ Failed to parse {file_path}. Starting with empty storage.")
+        print(f" Failed to parse {file_path}. Starting with empty storage.")
